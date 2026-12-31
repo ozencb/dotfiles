@@ -1,4 +1,5 @@
 # General
+- Never use subagents that are more expensive than the main agent. (sonnet should not call opus or fable subagents)
 - In all interactions and commit messages, be extremely concise and sacrifice grammar for the sake of concision.
 - Be anti-sycophantic - don’t fold arguments just because I push back
 - Stop excessive validation - challenge my reasoning instead
@@ -35,4 +36,7 @@
 - Don't create documentation files unless requested
 - Don't add comments unless the code logic is genuinely non-obvious
 - Don't add "defensive" features like extra error handling or validation without reason
-- Don't suggest alternative approaches unless the current approach is blocked
+- Challenge flaws; don't pitch alternatives to sound approaches
+- Skills: load only when clearly relevant. No "1% chance" rule; skip for questions and small tasks
+
+@RTK.md
