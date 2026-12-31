@@ -1,26 +1,17 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm run *)",
       "Bash(npm test *)",
       "Bash(npm install *)",
-      "Bash(npx *)",
-      "Bash(node *)",
-      "Bash(pnpm *)",
       "Bash(tsc *)",
       "Bash(go build *)",
       "Bash(go test *)",
-      "Bash(go run *)",
       "Bash(go mod *)",
       "Bash(go vet *)",
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)",
-      "Bash(git branch*)",
       "Bash(git show*)",
-      "Bash(git stash*)",
-      "Bash(git checkout*)",
-      "Bash(git switch*)",
       "Bash(git fetch*)",
       "Bash(git merge*)",
       "Bash(git rebase*)",
@@ -34,7 +25,27 @@
       "Bash(wc *)",
       "Bash(echo *)",
       "Bash(pwd)",
-      "Bash(gh *)"
+      "Bash(git stash push*)",
+      "Bash(git stash list*)",
+      "Bash(git stash show*)",
+      "Bash(git branch -v*)",
+      "Bash(git branch --list*)",
+      "Bash(git branch --show-current)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr list*)",
+      "Bash(gh pr diff*)",
+      "Bash(gh pr checks*)",
+      "Bash(gh pr status*)",
+      "Bash(gh issue view*)",
+      "Bash(gh issue list*)",
+      "Bash(gh run view*)",
+      "Bash(gh run list*)",
+      "Bash(gh repo view*)",
+      "Bash(gh search *)",
+      "Bash(pnpm install*)",
+      "Bash(pnpm test*)",
+      "Bash(pnpm run *)",
+      "Bash(git branch -a*)"
     ],
     "deny": [
       "Bash(rm -rf *)",
@@ -46,10 +57,19 @@
       "Read(.env*)",
       "Read(**/.env*)",
       "Read(**/secrets/**)",
-      "Read(**/credentials/**)"
+      "Read(**/credentials/**)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * +*)",
+      "Bash(git clean -*f*)",
+      "Bash(git clean * -*f*)",
+      "Bash(rm -fr *)",
+      "Bash(rm -r -f *)",
+      "Bash(rm -f -r *)"
     ]
   },
-  "model": "claude-opus-4-6",
+  "model": "sonnet",
   "hooks": {
     "Stop": [
       {
@@ -79,6 +99,17 @@
         ]
       }
     ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [
@@ -96,40 +127,37 @@
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
-    "code-review@claude-plugins-official": true,
-    "feature-dev@claude-plugins-official": true,
-    "code-simplifier@claude-plugins-official": true,
-    "ralph-loop@claude-plugins-official": true,
+    "code-review@claude-plugins-official": false,
+    "feature-dev@claude-plugins-official": false,
+    "code-simplifier@claude-plugins-official": false,
+    "ralph-loop@claude-plugins-official": false,
     "typescript-lsp@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
-    "pr-review-toolkit@claude-plugins-official": true,
+    "pr-review-toolkit@claude-plugins-official": false,
     "context7@claude-plugins-official": true,
-    "playwright@claude-plugins-official": true
+    "playwright@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": true,
+    "clangd-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
-  "extraKnownMarketplaces": {
-    "impeccable": {
-      "source": {
-        "source": "github",
-        "repo": "pbakaus/impeccable"
-      }
+  "extraKnownMarketplaces": {},
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
     }
   },
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
+  "tui": "fullscreen",
+  "theme": "auto",
   "editorMode": "normal",
   "autoCompactEnabled": false,
   "terminalProgressBarEnabled": false,
-  "mcpServers": {
-    "godot": {
-      "command": "node",
-      "args": [
-        "/absolute/path/to/godot-mcp/build/index.js"
-      ],
-      "env": {
-        "GODOT_PATH": "/path/to/godot",
-        "DEBUG": "true"
-      }
-    }
+  "agentPushNotifEnabled": true,
+  "mcpServers": {},
+  "attribution": {
+    "commit": "",
+    "pr": ""
   }
 }

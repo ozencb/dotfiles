@@ -1,5 +1,5 @@
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+if [[ "$TERM_PROGRAM" != "vscode" && -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
@@ -8,16 +8,32 @@ fi
 [ -f "$HOME/.env_vars" ] && source "$HOME/.env_vars"
 
 export ZSH="$HOME/.oh-my-zsh"
+export ZSH_COMPDUMP="$ZSH/cache/.zcompdump-$HOST"
+
+typeset -U path
+
+# default node on PATH for scripts; nvm itself loads on first use
+export NVM_DIR="$HOME/.nvm"
+if [[ -r $NVM_DIR/alias/default ]]; then
+  node_bins=($NVM_DIR/versions/node/v${$(<$NVM_DIR/alias/default)#v}*/bin(Nn))
+  (( $#node_bins )) && path=($node_bins[-1] $path)
+  unset node_bins
+fi
+zstyle ':omz:plugins:nvm' lazy yes
 
 # Plugins
-plugins=(git zsh-autosuggestions)
+plugins=(git nvm zsh-autosuggestions)
 
 # ZSH Updates
 zstyle ':omz:update' mode auto      # update automatically without asking
 zstyle ':omz:update' frequency 13   # update frequency
 
 # Theme
-ZSH_THEME="powerlevel10k/powerlevel10k"
+if [[ "$TERM_PROGRAM" == "vscode" ]]; then
+  ZSH_THEME=""
+else
+  ZSH_THEME="powerlevel10k/powerlevel10k"
+fi
 
 source "$ZSH/oh-my-zsh.sh"
 
@@ -53,7 +69,7 @@ esac
 alias vim="nvim"
 alias vi="nvim"
 alias docker="podman"
-alias df="/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME" # https://web.archive.org/web/20240307132655/https://engineeringwith.kalkayan.com/series/developer-experience/storing-dotfiles-with-git-this-is-the-way/
+alias dots="/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME" # https://web.archive.org/web/20240307132655/https://engineeringwith.kalkayan.com/series/developer-experience/storing-dotfiles-with-git-this-is-the-way/
 alias ob="vim \"$OBSIDIAN_PATH\""
 alias obc="cd \"$OBSIDIAN_PATH\" && claude"
 # Claude multi-account
@@ -99,17 +115,14 @@ killport() { kill $(lsof -t -i:"$1"); }
 export EDITOR=nvim
 
 # History
-export HISTORY_IGNORE="(export*|ls*|ll*|la*|cd*|pwd|exit|clear|history|bg|fg|top|htop|tmux*|zed*|code*|cursor*|jobs|vim*|nvim*|..|*password*|*secret*|*key*|*token*|*auth*| *)"
-export HISTSIZE=10000
-export SAVEHIST=10000
+export HISTORY_IGNORE="(ls|ls *|ll|ll *|la|la *|cd|cd *|pwd|exit|clear|history|history *|bg|bg *|fg|fg *|top|htop|jobs|..|tmux|tmux *|zed|zed *|code|code *|cursor|cursor *|vim|vim *|nvim|nvim *|export *|*(password|PASSWORD|passwd|TOKEN=|token=|SECRET=|secret=|KEY=|key=|api_key|api-key|apikey|--token|--password|Authorization:|Bearer )*| *)"
+export HISTSIZE=50000
+export SAVEHIST=50000
 export HISTFILE="$HOME/.zsh_history"
-setopt HIST_EXPIRE_DUPS_FIRST
-setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_IGNORE_SPACE
 setopt HIST_FIND_NO_DUPS
 setopt HIST_SAVE_NO_DUPS
-setopt INC_APPEND_HISTORY_TIME
 setopt HIST_REDUCE_BLANKS
 
 zshaddhistory() {
@@ -120,16 +133,6 @@ zshaddhistory() {
   [[ $1 != ${~HISTORY_IGNORE}[[:space:]] ]]
 }
 
-# Zsh compdump
-export ZSH_COMPDUMP=$ZSH/cache/.zcompdump-$HOST
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/ozenc/.local/bin:$PATH"
-
 alias love='/Applications/love.app/Contents/MacOS/love'
 
+export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
