@@ -1,4 +1,12 @@
 {
+  "agent_servers": {
+    "opencode": {
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
   "use_system_window_tabs": true,
   "cli_default_open_behavior": "existing_window",
   "base_keymap": "VSCode",
@@ -7,7 +15,6 @@
     "metrics": false,
     "diagnostics": false,
   },
-  "languages": {},
 
   // Font
   "ui_font_family": "JetBrains Mono",
@@ -23,9 +30,6 @@
   },
 
   // UI panels
-  "notification_panel": {
-    "dock": "right",
-  },
   "outline_panel": {
     "dock": "right",
   },
@@ -55,7 +59,6 @@
   "relative_line_numbers": "enabled",
 
   // AI
-  "disable_ai": false,
   "agent": {
     "sidebar_side": "right",
     "flexible": false,
