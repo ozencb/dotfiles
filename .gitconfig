@@ -7,6 +7,7 @@
 
 [core]
 	editor = nvim
+	excludesfile = ~/.gitignore_global
 
 [fetch]
 	prune = true
